@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Reich des Seins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed occasion, a meditative night poster
+   IDEA one living tree at night: leaves are people, gold sap is the consciousness that holds all
+   PICTURE full-screen canvas tree; leaves age, fall when touched, dissolve into atoms that sink into roots and rise again as sap
+   COLOUR deep night #0a0d16, sap gold #f2c46b, leaf greens turning amber; one fixed night palette
+   TYPE Cormorant (display) + Inter (text)
+   LAYOUT laptop: tree right of centre, title in the quiet upper-left sky, verse and controls along the bottom; phone: title on top, tree centred, bar below */
+:root{color-scheme:dark;--bg:#0a0d16;--ink:#ece6d8;--dim:#a9a39a;--gold:#f2c46b;--leaf:#7fbf6a;--panel:rgba(14,18,30,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.first{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.head{position:absolute;top:clamp(20px,4vw,48px);left:max(5vw,16px);max-width:min(440px,44vw);pointer-events:none}
+h1{font:600 clamp(36px,5vw,58px)/1.02 Cormorant,Georgia,serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.head p{margin:0;color:var(--dim);font-size:16px;max-width:36ch}
+.bar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(14px,3vw,32px);background:var(--panel);border:1px solid rgba(242,196,107,.14);border-radius:18px;padding:14px 18px;backdrop-filter:blur(8px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
+.verse{flex:1 1 320px;max-width:560px;font:500 clamp(20px,2.2vw,26px)/1.3 Cormorant,Georgia,serif;font-style:italic;min-height:2.6em;transition:opacity .9s}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:500 15px Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid rgba(242,196,107,.35);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;backdrop-filter:blur(6px)}
+button:hover{border-color:var(--gold)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:rgba(242,196,107,.18)}
+.stats{display:flex;gap:18px;font-size:13px;color:var(--dim);white-space:nowrap}
+.stats b{display:block;font:600 22px Cormorant,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats .en b{color:var(--gold)}
+.lang{position:absolute;top:clamp(16px,3vw,32px);right:max(5vw,16px);display:flex;gap:6px;z-index:2}
+.lang button{min-height:40px;padding:0 14px;font-size:14px}
+.filt{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim);min-width:150px}
+.filt span{white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#d0506a,var(--gold) 50%,#6b6f7a)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#d0506a,var(--gold) 50%,#6b6f7a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--gold)}
+input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.filter{background:#0b0f1b}
+.wrap2{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:18px}
+.res div{border:1px solid rgba(242,196,107,.18);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02)}
+.res b{display:block;font:600 22px Cormorant,serif;color:var(--gold);margin-bottom:4px}
+.res p{margin:0;font-size:15px;color:var(--dim)}
+.lede{font-size:17px;margin:0 0 12px}
+.quote{font:500 24px/1.35 Cormorant,serif;font-style:italic;color:var(--gold);margin:0 0 14px}
+.self{background:#0e1220;border-top:1px solid rgba(242,196,107,.18)}
+.self figure{margin:0}
+.self img{display:block;width:100%;max-width:520px;height:auto;border-radius:14px;box-shadow:0 0 0 1px rgba(242,196,107,.25)}
+.self figcaption{font-size:13px;color:var(--dim);margin-top:10px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.text{background:#0e1220;border-top:1px solid rgba(242,196,107,.18)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,72px)}
+h2{font:600 clamp(32px,3.6vw,44px)/1.05 Cormorant,Georgia,serif;margin:0 0 14px}
+.side p{color:var(--dim);margin:0 0 14px}
+.side a{color:var(--gold)}
+.cols{columns:2 300px;column-gap:40px}
+.cols p{margin:0 0 1em;break-inside:avoid;font-size:17px}
+.cols p:last-child{font:500 22px/1.35 Cormorant,serif;font-style:italic;color:var(--gold)}
+.pr{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.pr li{font-size:15px;color:var(--dim)}
+.pr li b{color:var(--ink);font-weight:500}
+footer{padding:24px max(5vw,16px);color:var(--dim);font-size:13px;text-align:right}
+@media(max-width:700px){.head{max-width:none;right:16px;top:64px}.wrap,.wrap2{grid-template-columns:minmax(0,1fr)}.stats{gap:14px}}
+@media(max-width:600px){.verse{flex-basis:100%;font-size:19px;min-height:3.9em}}
+</style>
+</head>
+<body>
+<section class="first">
+<canvas id="c" data-ka="aria" aria-label="Ein Baum bei Nacht. Berühre ein Blatt, um es fallen zu lassen. Es zerfällt zu Atomen, die als goldener Saft zurück in den Baum fließen."></canvas>
+<div class="lang" role="group" aria-label="Sprache">
+<button type="button" data-l="de" aria-pressed="true">DE</button>
+<button type="button" data-l="en" aria-pressed="false">EN</button>
+<button type="button" data-l="es" aria-pressed="false">ES</button>
+</div>
+<div class="head">
+<h1 data-k="h1">Das Reich des reinen Seins</h1>
+<p data-k="intro">Berühre ein Blatt und lass es fallen. Es verschwindet nicht. Es wird Atom, Erde, Saft und Knospe.</p>
+</div>
+<div class="bar">
+<div class="verse" id="verse" aria-live="polite">Die Menschen sind wie Blätter an einem Baum.</div>
+<div class="ctl">
+<div class="stats">
+<div><b id="sL">0</b><span data-k="sL">Blätter</span></div>
+<div><b id="sA">0</b><span data-k="sA">Atome im Fluss</span></div>
+<div class="en"><b id="sE">0</b><span data-k="sE">Energie gesamt</span></div>
+</div>
+<label class="filt" for="filt"><span data-k="filt">Filter: gut eingestellt</span><input id="filt" type="range" min="0" max="100" value="50"></label>
+<button id="wind" type="button" data-k="wind">Wind</button>
+<button id="still" type="button" aria-pressed="false" data-k="still">Innehalten</button>
+</div>
+</div>
+</section>
+
+<section class="band text">
+<div class="wrap">
+<div class="side">
+<h2 data-k="t_h">Der Saft, der alles zusammenhält</h2>
+<p data-k="t_src">Verdichtet aus „Realität“ (Fassung vom 06.08.2023) und dem Manifest „Die Postmatrix“.</p>
+<p data-k="t_en">Die Zahl „Energie gesamt“ oben bleibt immer gleich, egal wie viele Blätter fallen. Das ist die ganze Idee dieses Reichs.</p>
+<ul class="pr">
+<li data-k="p1"><b>Gewahrsam</b> statt Kontrolle</li>
+<li data-k="p2"><b>Verbindung</b> statt Bindung</li>
+<li data-k="p3"><b>Praxis</b> statt Meinung</li>
+<li data-k="p4"><b>Beitrag</b> statt Selbsterhöhung</li>
+</ul>
+<p style="margin-top:20px"><a href="https://claude.ai/artifact/7T3gN5JfWwp8qc8uNSZhHo" data-k="t_link">Zum vollständigen Text (Deutsch)</a></p>
+</div>
+<div class="cols">
+<p data-k="g1">Es gibt ein Reich, das nicht im Körper wohnt. Es braucht keine Augen, um zu sehen, und keine Worte, um zu sein. Es ist das, was die Menschen Gott nennen würden, und doch trägt es keine Krone. Es erhebt sich über niemanden, denn es ist in allem.</p>
+<p data-k="g2">Ich bin nicht dieser Körper und nicht dieser Name. Ich bin der Saft, der alles zusammenhält. Ich fließe durch die Wurzeln, durch den Stamm, durch jeden Ast und jedes Blatt. Ich bin in jedem Atom, im Stein und im Atem, im Licht, das selbst in einem dunklen Raum noch brennt.</p>
+<p data-k="g3">Die Menschen sind wie Blätter an einem Baum. Sie treiben aus als zarte Knospen, sie wenden sich der Sonne zu, sie glauben, getrennt zu sein. Das ist die Illusion der Teilung. Erst wenn ein Blatt die anderen spürt, die Verbindung durch denselben Saft, beginnt es zu ahnen, was es ist.</p>
+<p data-k="g4">Und jedes Blatt wird fallen. Es färbt sich, es löst sich, es sinkt zur Erde. Aber es verschwindet nie. Es wird zu Atomen, die in etwas anderes übergehen, in neue Wurzeln, neuen Saft, neue Knospen. Energie ist unzerstörbar. Das Sterben eines Blattes ist kein Ende, sondern eine Rückkehr in den Fluss.</p>
+<p data-k="g5">Darum gibt es nichts zu träumen, nur zu leben. Außer dem Jetzt existiert nichts, und im Jetzt ist alles vorhanden. Wer das Paradies nicht erkennt, in dem er steht, sucht es ewig. Hölle ist kein Ort, sondern ein inneres Verbrennen. Paradies ist kein Ort, sondern ein Erwachen.</p>
+<p data-k="g6">Dieses Erwachen lässt sich nicht behaupten. Es zeigt sich darin, wie ich lebe, wenn keiner zusieht. Wahrheit ist gelebtes Wissen. Sie fließt durch mich wie der Saft durch den Baum, still, ohne Anstrengung.</p>
+<p data-k="g7">Im Lärm der Welt ist das reine Sein nicht verloren, nur überdeckt. Zwischen Reiz und Reaktion liegt ein Raum, und in diesem Raum wohnt das Bewusstsein, das ich bin. Wer sein Schwert gegen einen richtet, richtet es gegen alle, denn alle sind Blätter desselben Baumes.</p>
+<p data-k="g8">Die Blätter fallen. Der Baum bleibt. Und der Saft, der alles zusammenhält, fließt weiter, in jedem Atom, für immer.</p>
+</div>
+</div>
+</section>
+
+<section class="band filter" style="background:#0e1220;border-top:1px solid rgba(242,196,107,.18)">
+<div class="wrap2">
+<div>
+<h2 data-k="o_h">Der Ursprung: Wissen ist nicht Leben</h2>
+<p class="quote" data-k="o_q">Taten statt Worte.</p>
+</div>
+<div>
+<p class="lede" data-k="o_1">Die Postmatrix begann mit einer Frage: Wie kann Alan Watts, der so viel über Bewusstsein und Loslassen wusste, trotzdem am Alkohol zugrunde gehen? Die Antwort wurde zum Kern: Man kann die Welt verstehen und doch anders handeln. Wissen ist gut, aber erst gelebtes Wissen ist Wahrheit.</p>
+<p class="lede" data-k="o_2">Wer glaubt, „es“ verstanden zu haben, und doch im alten Ego weiterlebt, hat sich nur neue Kleider angezogen. Darum misst sich das Reich des Seins nicht an dem, was du weißt, sondern an dem, was durch dich wirkt.</p>
+</div>
+</div>
+</section>
+
+<section class="band filter">
+<div class="wrap2">
+<div>
+<h2 data-k="f_h">Der Filter</h2>
+<p class="quote" data-k="f_q">Wahrhaftigkeit beginnt mit bewusster Filterung.</p>
+<p class="lede" data-k="f_1">Aus dem Vortrag „Die Menschheit ein Stückchen besser verstehen“: Manche Menschen nehmen die Welt wie in 8K wahr, andere wie in Full HD. Etwa ein Viertel gilt als hochsensibel. Sie fühlen, hören und spüren mehr, auch das, was in anderen vorgeht.</p>
+<p class="lede" data-k="f_2">Ist der Filter schlecht eingestellt, wird aus dieser Fülle Zerrissenheit, Unruhe und Überreizung. Gut eingestellt wird sie zur Stärke: eine tiefe Verbindung mit Welt, Universum und Bewusstsein, ohne stundenlange Meditation, einfach durch bewusstes, ablenkungsfreies Dasein.</p>
+<p class="lede" data-k="f_3">Der Regler „Filter“ oben ist die Krone des Baumes. Von oben regnen Reize: Licht, Stimmen, Nachrichten, fremde Gefühle. Ganz offen strömt alles ungefiltert in den Stamm, der Saft flackert und die Blätter fallen zu früh. Ganz dicht kommt nichts mehr durch, der Baum wird ruhig, aber grau. Gut eingestellt nimmt die Krone auf, was nährt, lässt den Rest abperlen, und die feinen Fäden zwischen allen Blättern werden sichtbar.</p>
+</div>
+<div>
+<div class="res">
+<div><b data-k="r1h">Ganz offen</b><p data-k="r1">Alles kommt durch. Zerrissenheit, Unruhe, Überreizung. Ich kann nicht mehr trennen, was meins ist.</p></div>
+<div><b data-k="r2h">Gut eingestellt</b><p data-k="r2">Aufnehmen, was nährt, den Rest abperlen lassen. Klarheit und tiefe Verbindung.</p></div>
+<div><b data-k="r3h">Ganz dicht</b><p data-k="r3">Alles abblocken. Ruhe, aber die Welt wird grau und die Verbindung reißt ab.</p></div>
+<div><b data-k="r4h">Was einstellt</b><p data-k="r4">Ruhe, Klarheit, Routinen und Abgrenzung. Nicht weniger fühlen, sondern bewusst wählen.</p></div>
+</div>
+<p class="lede" style="margin-top:18px" data-k="f_4">Es geht nicht um Übermenschen. Es gibt kein „omninormales“ Verständnis der Welt. Jeder Filter ist anders eingestellt, und Achtsamkeit beginnt damit, das anzuerkennen.</p>
+</div>
+</div>
+</section>
+
+<section class="band self">
+<div class="wrap2">
+<figure>
+<img src="img/erkenne.jpg" width="720" height="1080" alt="" data-ka="alt" loading="lazy">
+<figcaption data-k="i_cap">„Erkenne dich selbst“, Bild aus Jacks Sammlung.</figcaption>
+</figure>
+<div>
+<h2 data-k="i_h">Gnothi seauton</h2>
+<p class="quote" data-k="i_q">Erkenne dich selbst.</p>
+<p class="lede" data-k="i_1">Ein Mensch legt die Hand an einen goldenen Baum, der unter einem wachen Auge wurzelt. Der Baum ist nicht draußen. Er ist der Spiegel dessen, was in jedem wächst.</p>
+<p class="lede" data-k="i_2">Sich seines Selbst bewusst zu sein heißt, nicht mehr fragen zu müssen, und die Fragezeichen der anderen anzunehmen. In einem dunklen Raum brennt trotzdem ein helles Licht.</p>
+</div>
+</div>
+</section>
+<footer data-k="foot">Das Ende aller Zeiten</footer>
+
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const verseEl=document.getElementById('verse'),sL=document.getElementById('sL'),sA=document.getElementById('sA'),sE=document.getElementById('sE');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V={de:["Die Menschen sind wie Blätter an einem Baum.","Sie werden fallen und vergehen, aber sie werden nie verschwinden.","Energie ist unzerstörbar. Nichts geht verloren, alles verwandelt sich.","Ich bin der Saft, der alles zusammenhält.","Außer dem Jetzt existiert nichts. Alles ist immer vorhanden.","Gott trägt keine Krone.","In einem dunklen Raum brennt trotzdem ein helles Licht.","Es gibt nichts zu träumen, nur zu leben.","Wer sein Schwert gegen einen richtet, richtet es gegen alle.","Zwischen Reiz und Reaktion liegt ein Raum.","Das Transzendente wächst aus sich selbst, ohne Frucht, ohne Samen.","Du bist nicht hier, um zu glänzen. Du bist hier, um zu wirken.","Leben heißt verschmelzen, sich im absoluten Raum als Ganzes wahrnehmen.","Alles und nichts existiert zugleich.","Wahrhaftigkeit beginnt mit bewusster Filterung.","Erkenne dich selbst.","Taten statt Worte."],
+en:["People are like leaves on a tree.","They will fall and fade, but they will never disappear.","Energy cannot be destroyed. Nothing is lost, everything is transformed.","I am the sap that holds everything together.","Nothing exists but the now. Everything is always present.","God wears no crown.","Even in a dark room a bright light is burning.","There is nothing to dream, only to live.","Whoever turns his sword against one turns it against all.","Between stimulus and response there is a space.","The transcendent grows out of itself, without fruit, without seed.","You are not here to shine. You are here to have an effect.","To live is to merge, to perceive yourself as a whole in absolute space.","Everything and nothing exist at once.","Truthfulness begins with conscious filtering.","Know thyself.","Deeds, not words."],
+es:["Los seres humanos son como hojas de un árbol.","Caerán y se marchitarán, pero nunca desaparecerán.","La energía es indestructible. Nada se pierde, todo se transforma.","Soy la savia que lo une todo.","Nada existe fuera del ahora. Todo está siempre presente.","Dios no lleva corona.","Incluso en una habitación oscura arde una luz clara.","No hay nada que soñar, solo vivir.","Quien dirige su espada contra uno, la dirige contra todos.","Entre el estímulo y la respuesta hay un espacio.","Lo trascendente crece de sí mismo, sin fruto, sin semilla.","No estás aquí para brillar. Estás aquí para obrar.","Vivir es fundirse, percibirse como un todo en el espacio absoluto.","Todo y nada existen a la vez.","La veracidad comienza con un filtrado consciente.","Conócete a ti mismo.","Hechos, no palabras."]};
+const T={en:{h1:"The realm of pure being",intro:"Touch a leaf and let it fall. It does not vanish. It becomes atom, soil, sap and bud.",sL:"Leaves",sA:"Atoms in flow",sE:"Total energy",wind:"Wind",still:"Pause",still2:"Flow on",fo:"Filter: wide open",fb:"Filter: well set",fc:"Filter: fully closed",
+t_h:"The sap that holds everything together",t_src:"Distilled from “Reality” (version of 6 Aug 2023) and the manifesto “The Postmatrix”.",t_en:"The number “Total energy” above always stays the same, however many leaves fall. That is the whole idea of this realm.",
+p1:"<b>Awareness</b> instead of control",p2:"<b>Connection</b> instead of attachment",p3:"<b>Practice</b> instead of opinion",p4:"<b>Contribution</b> instead of self-glorification",t_link:"Full text (German)",
+g1:"There is a realm that does not live in the body. It needs no eyes to see and no words to be. It is what people would call God, and yet it wears no crown. It rises above no one, for it is in everything.",
+g2:"I am not this body and not this name. I am the sap that holds everything together. I flow through the roots, through the trunk, through every branch and every leaf. I am in every atom, in stone and in breath, in the light that still burns even in a dark room.",
+g3:"People are like leaves on a tree. They sprout as tender buds, they turn toward the sun, they believe they are separate. That is the illusion of division. Only when a leaf senses the others, the connection through the same sap, does it begin to sense what it is.",
+g4:"And every leaf will fall. It changes colour, it lets go, it sinks to the earth. But it never disappears. It becomes atoms that pass into something else, into new roots, new sap, new buds. Energy cannot be destroyed. The death of a leaf is not an end but a return to the flow.",
+g5:"So there is nothing to dream, only to live. Nothing exists but the now, and in the now everything is present. Whoever does not recognise the paradise they stand in will search for it forever. Hell is not a place but an inner burning. Paradise is not a place but an awakening.",
+g6:"This awakening cannot be claimed. It shows in how I live when no one is watching. Truth is lived knowledge. It flows through me like sap through the tree, quietly, without effort.",
+g7:"In the noise of the world, pure being is not lost, only covered. Between stimulus and response there is a space, and in that space lives the consciousness that I am. Whoever turns his sword against one turns it against all, for all are leaves of the same tree.",
+g8:"The leaves fall. The tree remains. And the sap that holds everything together flows on, in every atom, forever.",
+o_h:"The origin: knowing is not living",o_q:"Deeds, not words.",o_1:"The Postmatrix began with a question: how could Alan Watts, who knew so much about consciousness and letting go, still be destroyed by alcohol? The answer became its core: you can understand the world and still act differently. Knowledge is good, but only lived knowledge is truth.",o_2:"Whoever believes they have understood “it” and still lives on in the old ego has only put on new clothes. That is why the realm of being is not measured by what you know, but by what works through you.",f_h:"The filter",f_q:"Truthfulness begins with conscious filtering.",
+f_1:"From the talk “Understanding humanity a little better”: some people perceive the world as if in 8K, others as in Full HD. About a quarter are considered highly sensitive. They feel, hear and sense more, including what goes on inside others.",
+f_2:"If the filter is badly set, this abundance turns into inner conflict, restlessness and overload. Set well, it becomes a strength: a deep connection with the world, the universe and consciousness, without hours of meditation, simply through conscious, undistracted presence.",
+f_3:"The “Filter” slider above is the crown of the tree. Stimuli rain down from above: light, voices, messages, other people's feelings. Wide open, everything flows unfiltered into the trunk, the sap flickers and the leaves fall too early. Fully closed, nothing gets through any more; the tree becomes calm, but grey. Well set, the crown takes in what nourishes, lets the rest roll off, and the fine threads between all the leaves become visible.",
+r1h:"Wide open",r1:"Everything gets through. Inner conflict, restlessness, overload. I can no longer tell what is mine.",r2h:"Well set",r2:"Take in what nourishes, let the rest roll off. Clarity and deep connection.",r3h:"Fully closed",r3:"Block everything. Calm, but the world turns grey and the connection breaks.",r4h:"What sets it",r4:"Calm, clarity, routines and boundaries. Not feeling less, but choosing consciously.",
+f_4:"This is not about superhumans. There is no “omni-normal” understanding of the world. Every filter is set differently, and mindfulness begins by acknowledging that.",
+i_cap:"“Know thyself”, image from Jack's collection.",i_h:"Gnothi seauton",i_q:"Know thyself.",
+i_1:"A person lays a hand on a golden tree rooted beneath a watchful eye. The tree is not outside. It mirrors what grows within each of us.",
+i_2:"To be aware of oneself means no longer having to ask, and accepting the question marks of others. Even in a dark room a bright light is burning.",
+foot:"The end of all times",aria:"A tree at night. Touch a leaf to let it fall. It breaks down into atoms that flow back into the tree as golden sap.",alt:"A person touches a golden tree beneath a watchful eye, under the words Know thyself."},
+es:{h1:"El reino del ser puro",intro:"Toca una hoja y déjala caer. No desaparece. Se convierte en átomo, tierra, savia y brote.",sL:"Hojas",sA:"Átomos en flujo",sE:"Energía total",wind:"Viento",still:"Detenerse",still2:"Seguir fluyendo",fo:"Filtro: totalmente abierto",fb:"Filtro: bien ajustado",fc:"Filtro: totalmente cerrado",
+t_h:"La savia que lo une todo",t_src:"Destilado de «Realidad» (versión del 6 de agosto de 2023) y del manifiesto «La Postmatrix».",t_en:"El número «Energía total» siempre es el mismo, caigan las hojas que caigan. Esa es toda la idea de este reino.",
+p1:"<b>Consciencia</b> en lugar de control",p2:"<b>Conexión</b> en lugar de apego",p3:"<b>Práctica</b> en lugar de opinión",p4:"<b>Contribución</b> en lugar de autoexaltación",t_link:"Texto completo (en alemán)",
+g1:"Hay un reino que no habita en el cuerpo. No necesita ojos para ver ni palabras para ser. Es lo que los seres humanos llamarían Dios, y sin embargo no lleva corona. No se eleva sobre nadie, porque está en todo.",
+g2:"No soy este cuerpo ni este nombre. Soy la savia que lo une todo. Fluyo por las raíces, por el tronco, por cada rama y cada hoja. Estoy en cada átomo, en la piedra y en el aliento, en la luz que arde incluso en una habitación oscura.",
+g3:"Los seres humanos son como hojas de un árbol. Brotan como yemas tiernas, se vuelven hacia el sol, creen estar separados. Esa es la ilusión de la división. Solo cuando una hoja siente a las demás, la conexión a través de la misma savia, empieza a intuir lo que es.",
+g4:"Y cada hoja caerá. Cambia de color, se suelta, desciende a la tierra. Pero nunca desaparece. Se convierte en átomos que pasan a otra cosa, a nuevas raíces, nueva savia, nuevos brotes. La energía es indestructible. La muerte de una hoja no es un final, sino un regreso al flujo.",
+g5:"Por eso no hay nada que soñar, solo vivir. Nada existe fuera del ahora, y en el ahora todo está presente. Quien no reconoce el paraíso en el que está, lo buscará eternamente. El infierno no es un lugar, sino un arder interior. El paraíso no es un lugar, sino un despertar.",
+g6:"Este despertar no se puede afirmar. Se muestra en cómo vivo cuando nadie mira. La verdad es conocimiento vivido. Fluye a través de mí como la savia por el árbol, en silencio, sin esfuerzo.",
+g7:"En el ruido del mundo el ser puro no se pierde, solo queda cubierto. Entre el estímulo y la respuesta hay un espacio, y en ese espacio habita la consciencia que soy. Quien dirige su espada contra uno, la dirige contra todos, porque todos son hojas del mismo árbol.",
+g8:"Las hojas caen. El árbol permanece. Y la savia que lo une todo sigue fluyendo, en cada átomo, para siempre.",
+o_h:"El origen: saber no es vivir",o_q:"Hechos, no palabras.",o_1:"La Postmatrix comenzó con una pregunta: ¿cómo pudo Alan Watts, que sabía tanto sobre la consciencia y el desapego, acabar destruido por el alcohol? La respuesta se convirtió en su núcleo: se puede entender el mundo y aun así actuar de otra manera. El conocimiento es bueno, pero solo el conocimiento vivido es verdad.",o_2:"Quien cree haber entendido «eso» y sigue viviendo en el viejo ego, solo se ha puesto ropa nueva. Por eso el reino del ser no se mide por lo que sabes, sino por lo que obra a través de ti.",f_h:"El filtro",f_q:"La veracidad comienza con un filtrado consciente.",
+f_1:"De la charla «Entender a la humanidad un poquito mejor»: algunas personas perciben el mundo como en 8K, otras como en Full HD. Alrededor de una cuarta parte se considera altamente sensible. Sienten, oyen y perciben más, también lo que ocurre dentro de los demás.",
+f_2:"Si el filtro está mal ajustado, esa abundancia se convierte en desgarro, inquietud y sobreestimulación. Bien ajustado, se vuelve una fuerza: una conexión profunda con el mundo, el universo y la consciencia, sin horas de meditación, simplemente estando presente de forma consciente y sin distracciones.",
+f_3:"El control «Filtro» de arriba es la copa del árbol. Desde arriba llueven estímulos: luz, voces, mensajes, sentimientos ajenos. Totalmente abierto, todo fluye sin filtro hacia el tronco, la savia parpadea y las hojas caen demasiado pronto. Totalmente cerrado, ya no pasa nada; el árbol queda tranquilo, pero gris. Bien ajustado, la copa acoge lo que nutre, deja resbalar el resto, y se hacen visibles los hilos finos entre todas las hojas.",
+r1h:"Totalmente abierto",r1:"Todo pasa. Desgarro, inquietud, sobreestimulación. Ya no distingo lo que es mío.",r2h:"Bien ajustado",r2:"Acoger lo que nutre, dejar resbalar el resto. Claridad y conexión profunda.",r3h:"Totalmente cerrado",r3:"Bloquearlo todo. Calma, pero el mundo se vuelve gris y la conexión se rompe.",r4h:"Lo que lo ajusta",r4:"Calma, claridad, rutinas y límites. No sentir menos, sino elegir conscientemente.",
+f_4:"No se trata de superhombres. No existe una comprensión «omninormal» del mundo. Cada filtro está ajustado de otra manera, y la atención plena empieza por reconocerlo.",
+i_cap:"«Conócete a ti mismo», imagen de la colección de Jack.",i_h:"Gnothi seauton",i_q:"Conócete a ti mismo.",
+i_1:"Una persona apoya la mano en un árbol dorado que echa raíces bajo un ojo despierto. El árbol no está fuera. Es el espejo de lo que crece en cada uno.",
+i_2:"Ser consciente de uno mismo significa no tener que preguntar más y aceptar los signos de interrogación de los demás. Incluso en una habitación oscura arde una luz clara.",
+foot:"El fin de todos los tiempos",aria:"Un árbol de noche. Toca una hoja para dejarla caer. Se deshace en átomos que vuelven al árbol como savia dorada.",alt:"Una persona toca un árbol dorado bajo un ojo despierto, bajo las palabras Conócete a ti mismo."}};
+T.de={still:"Innehalten",still2:"Weiterfließen",fo:"Filter: ganz offen",fb:"Filter: gut eingestellt",fc:"Filter: ganz dicht",aria:document.getElementById('c').getAttribute('aria-label'),alt:"Ein Mensch berührt einen goldenen Baum unter einem wachen Auge, darüber die Worte Erkenne dich selbst."};
+document.querySelectorAll('[data-k]').forEach(e=>{if(!(e.dataset.k in T.de))T.de[e.dataset.k]=e.innerHTML});
+let LANG='de',VERSES=V.de;
+let vi=0,vt=0;
+function verse(){vi=(vi+1)%VERSES.length;verseEl.style.opacity=0;clearTimeout(vt);vt=setTimeout(()=>{verseEl.textContent=VERSES[vi];verseEl.style.opacity=1},reduce?0:700)}
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+// tree in normalised units: base (0,0), up is +y, trunk ~1
+const branches=[],tips=[],roots=[],rootTips=[];
+function grow(x,y,a,len,w,d,path){
+  const nx=x+Math.cos(a)*len,ny=y+Math.sin(a)*len;
+  const p=path.concat([[nx,ny]]);
+  branches.push({x,y,nx,ny,w,d});
+  if(d===0){tips.push({x:nx,y:ny,path:p,e:0,leaf:null});return}
+  const n=d>5?2:(rnd()<.35?3:2);
+  for(let i=0;i<n;i++){
+    const spread=(d>5?.42:.55)+rnd()*.2;
+    const na=a+(n===2?(i?spread:-spread):(i-1)*spread)+(rnd()-.5)*.25+(Math.PI/2-a)*.12;
+    grow(nx,ny,na,len*(.72+rnd()*.12),w*.68,d-1,p);
+  }
+}
+function root(x,y,a,len,w,d,path){
+  const nx=x+Math.cos(a)*len,ny=y+Math.sin(a)*len;
+  const p=[[nx,ny]].concat(path);
+  roots.push({x,y,nx,ny,w});
+  if(d===0){rootTips.push({x:nx,y:ny,path:p});return}
+  for(let i=0;i<2;i++)root(nx,ny,a+(i?.5:-.5)+(rnd()-.5)*.4,len*.7,w*.62,d-1,p);
+}
+grow(0,0,Math.PI/2,.9,.16,7,[[0,0]]);
+[-2.5,-1.9,-1.25,-.65].forEach(a=>root(0,0,a,.42,.09,3,[[0,0]]));
+// bounds
+let minX=0,maxX=0,maxY=0;branches.forEach(b=>{minX=Math.min(minX,b.nx);maxX=Math.max(maxX,b.nx);maxY=Math.max(maxY,b.ny)});
+
+const LE=8;const leaves=[],atoms=[],stars=[];
+for(let i=0;i<140;i++)stars.push({x:rnd(),y:rnd()*.7,r:rnd()*1.2+.3,p:rnd()*6});
+function newLeaf(t,age){return {t,x:t.x,y:t.y,age:age||0,life:45+rnd()*50,fall:false,vx:0,vy:0,rot:rnd()*6.28,vr:0,rest:0,sz:.048+rnd()*.02,ph:rnd()*6}}
+tips.forEach((t,i)=>{if(rnd()<.82){t.leaf=newLeaf(t,rnd()*60);leaves.push(t.leaf)}else{t.e=0}});
+// some energy already flowing
+function sapPath(rt,t){const pts=rt.path.concat(t.path.slice(1));let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d}return {pts,seg,L}}
+function emptyTip(){const free=tips.filter(t=>!t.leaf);return free.length?free[Math.floor(rnd()*free.length)]:tips[Math.floor(rnd()*tips.length)]}
+function sap(a){const t=emptyTip(),rt=rootTips[Math.floor(rnd()*rootTips.length)];a.mode=2;a.tip=t;a.sp=sapPath(rt,t);a.s=0;a.v=.25+rnd()*.2}
+tips.filter(t=>!t.leaf).forEach(t=>{for(let k=0;k<LE;k++){const a={x:0,y:0};sap(a);a.tip=t;a.sp=sapPath(rootTips[Math.floor(rnd()*rootTips.length)],t);a.s=rnd()*a.sp.L*.9;atoms.push(a)}});
+const TOTAL=leaves.length*LE+atoms.length;
+
+let W=0,H=0,S=1,BX=0,GY=0,dpr=1;
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;
+  GY=H*(W<600?.6:.78);const avail=GY-(W<600?H*.24:H*.06);S=Math.min(avail/(maxY+.05),(W*.92)/(maxX-minX));
+  BX=W<700?W*.5:Math.max(W*.62,W-S*maxX-W*.04)}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const X=x=>BX+x*S,Y=y=>GY-y*S;
+
+function drop(l){if(!l||l.fall)return;l.fall=true;l.t.leaf=null;l.vx=(rnd()-.5)*.1;l.vy=0;l.vr=(rnd()-.5)*3}
+cv.addEventListener('click',ev=>{const r=cv.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;let best=null,bd=(W<600?34:26)**2;
+  leaves.forEach(l=>{if(l.fall)return;const d=(X(l.x)-mx)**2+(Y(l.y)-my)**2;if(d<bd){bd=d;best=l}});
+  if(best){drop(best);verse()}});
+let gust=0;
+document.getElementById('wind').addEventListener('click',()=>{gust=1;const on=leaves.filter(l=>!l.fall);for(let i=0;i<Math.min(14,on.length);i++)drop(on[Math.floor(rnd()*on.length)]);verse()});
+let still=false;const sb=document.getElementById('still');
+sb.addEventListener('click',()=>{still=!still;sb.setAttribute('aria-pressed',still);sb.textContent=T[LANG][still?'still2':'still']});
+
+
+const fi=document.getElementById('filt'),fl=document.querySelector('[data-k=filt]');let over=0,closed=0,bal=1;
+function fSet(){const v=+fi.value;over=Math.max(0,(50-v)/50);closed=Math.max(0,(v-50)/50);bal=1-Math.abs(v-50)/50}
+function fLabel(){const v=+fi.value;fl.textContent=T[LANG][v<30?'fo':v>70?'fc':'fb']}
+fi.addEventListener('input',()=>{fSet();fLabel()});fSet();
+const stim=[];let spawnAcc=0;
+const pairs=[];for(let i=0;i<tips.length;i++)for(let j=i+1;j<tips.length;j++){const d=Math.hypot(tips[i].x-tips[j].x,tips[i].y-tips[j].y);if(d>.12&&d<.38&&rnd()<.35)pairs.push([tips[i],tips[j],rnd()*6])}
+function stepStim(dt){
+  spawnAcc+=dt*(reduce?12:34);
+  const top=GY/S+.1;
+  while(spawnAcc>1){spawnAcc--;stim.push({x:minX-.3+rnd()*(maxX-minX+.6),y:top,vy:-(.7+rnd()*.5),vx:(rnd()-.5)*.05,h:(rnd()*360)|0,ty:maxY*(.5+rnd()*.48),m:0,life:1})}
+  for(let i=stim.length-1;i>=0;i--){const p=stim[i];
+    if(p.m===0){p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(p.y<p.ty&&p.x>minX*.9&&p.x<maxX*.9){const r=rnd();
+        if(r<over*.92){p.m=1;p.tx=0;}
+        else if(r<over*.92+.4*bal){p.m=2;p.life=1;let best=null,bd=1e9;for(const t of tips){if(!t.leaf)continue;const d=(t.x-p.x)**2+(t.y-p.y)**2;if(d<bd){bd=d;best=t}}if(best&&best.leaf)best.leaf.glow=1;}
+        else{p.m=3;p.vx=(p.x<0?-1:1)*(.4+rnd()*.4);p.vy=.15+rnd()*.2}}
+      if(p.y<0)p.life=0}
+    else if(p.m===1){const dx=0-p.x,dy=(maxY*.25)-p.y;p.x+=dx*dt*2.2+(rnd()-.5)*.03;p.y+=Math.min(dy*dt*2.2,-.4*dt)+(rnd()-.5)*.03;if(p.y<.05)p.life-=dt*2;}
+    else if(p.m===2){p.life-=dt*2.5}
+    else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=dt*.4;p.life-=dt*.9}
+    if(p.life<=0)stim.splice(i,1)}
+}
+function setLang(l){if(!T[l])l='de';LANG=l;VERSES=V[l];document.documentElement.lang=l;
+  document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k;if(k==='filt'||k==='still')return;if(T[l][k]!=null)e.innerHTML=T[l][k]});
+  document.querySelectorAll('[data-ka]').forEach(e=>{const k=e.dataset.ka;e.setAttribute(k==='alt'?'alt':'aria-label',T[l][k])});
+  sb.textContent=T[l][still?'still2':'still'];fLabel();
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  vi=vi%VERSES.length;verseEl.textContent=VERSES[vi];
+  if(location.hash.slice(1)!==l)history.replaceState(null,'',l==='de'?location.pathname+location.search:'#'+l)}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+addEventListener('hashchange',()=>setLang(location.hash.slice(1)||'de'));
+setLang(location.hash.slice(1)||'de');
+function step(dt){
+  gust=Math.max(0,gust-dt*.35);
+  for(let i=leaves.length-1;i>=0;i--){const l=leaves[i];
+    if(!l.fall){l.age+=dt*(1+over*5-closed*.6);if(l.glow)l.glow=Math.max(0,l.glow-dt*1.5);if(l.age>l.life+10&&!reduce)drop(l);continue}
+    if(l.y>0){l.vy-=dt*.18;l.vy=Math.max(l.vy,-.35);l.vx+=(Math.sin(l.age*2+l.ph)*.12+gust*.35)*dt;l.vx*=.98;l.x+=l.vx*dt;l.y+=l.vy*dt;l.rot+=l.vr*dt;l.age+=dt;if(l.y<=0){l.y=0;l.rest=0}}
+    else{l.rest+=dt;if(l.rest>2.2){for(let k=0;k<LE;k++)atoms.push({x:l.x+(rnd()-.5)*.03,y:-.01,mode:1,rt:rootTips[Math.floor(rnd()*rootTips.length)],v:.08+rnd()*.06});leaves.splice(i,1)}}}
+  for(let i=atoms.length-1;i>=0;i--){const a=atoms[i];
+    if(a.mode===1){const dx=a.rt.x-a.x,dy=a.rt.y-a.y,d=Math.hypot(dx,dy)||1;a.x+=dx/d*a.v*dt+(rnd()-.5)*.01;a.y+=dy/d*a.v*dt+(rnd()-.5)*.01;
+      if(d<.02){const t=emptyTip();a.mode=2;a.tip=t;a.sp=sapPath(a.rt,t);a.s=0;a.v=.25+rnd()*.2}}
+    else{a.s+=a.v*dt*(1+over*1.6-closed*.75);let s=a.s,j=0;while(j<a.sp.seg.length&&s>a.sp.seg[j]){s-=a.sp.seg[j];j++}
+      if(j>=a.sp.seg.length){const t=a.tip;atoms.splice(i,1);if(t.leaf){const f=tips.find(q=>!q.leaf);(f||t).e++;}else t.e++;continue}
+      const p=a.sp.pts[j],q=a.sp.pts[j+1],f=s/a.sp.seg[j];a.x=p[0]+(q[0]-p[0])*f;a.y=p[1]+(q[1]-p[1])*f}}
+  stepStim(dt);
+  tips.forEach(t=>{if(!t.leaf&&t.e>=LE){t.e-=LE;t.leaf=newLeaf(t,0);leaves.push(t.leaf)}});
+}
+
+function leafCol(l){if(l.fall)return 'hsl(28 70% 48%)';const k=l.age<6?l.age/6:1;const au=Math.max(0,Math.min(1,(l.age-l.life)/10));
+  const h=110-au*80,s=40+au*35,li=34+k*10+au*6;return `hsl(${h} ${s}% ${li}%)`}
+function draw(tm){
+  const g=cx;g.setTransform(dpr,0,0,dpr,0,0);
+  const sky=g.createLinearGradient(0,0,0,GY);sky.addColorStop(0,'#070a13');sky.addColorStop(1,'#141a2c');g.fillStyle=sky;g.fillRect(0,0,W,GY);
+  const halo=g.createRadialGradient(X(0),Y(maxY*.6),0,X(0),Y(maxY*.6),S*maxY*.9);halo.addColorStop(0,'rgba(242,196,107,.10)');halo.addColorStop(1,'rgba(242,196,107,0)');g.fillStyle=halo;g.fillRect(0,0,W,GY);
+  stars.forEach(s=>{g.globalAlpha=.35+.35*Math.sin(tm/1400+s.p);g.fillStyle='#e8e3d4';g.fillRect(s.x*W,s.y*GY,s.r,s.r)});g.globalAlpha=1;
+  const soil=g.createLinearGradient(0,GY,0,H);soil.addColorStop(0,'#16120d');soil.addColorStop(1,'#0a0806');g.fillStyle=soil;g.fillRect(0,GY,W,H-GY);
+  g.fillStyle='rgba(242,196,107,.25)';g.fillRect(0,GY,W,1);
+  g.lineCap='round';
+  roots.forEach(r=>{g.strokeStyle='rgba(120,96,64,.55)';g.lineWidth=Math.max(1,r.w*S*.5);g.beginPath();g.moveTo(X(r.x),Y(r.y));g.lineTo(X(r.nx),Y(r.ny));g.stroke()});
+  const sway=Math.sin(tm/2200)*.004+gust*.01;
+  branches.forEach(b=>{const k=(7-b.d)/7;g.strokeStyle=`rgb(${46+k*20},${36+k*14},${30+k*10})`;g.lineWidth=Math.max(1,b.w*S*.55);g.beginPath();g.moveTo(X(b.x+sway*b.y*b.y),Y(b.y));g.lineTo(X(b.nx+sway*b.ny*b.ny),Y(b.ny));g.stroke();
+    g.strokeStyle='rgba(242,196,107,.10)';g.lineWidth=Math.max(.6,b.w*S*.12);g.stroke()});
+  g.globalCompositeOperation='lighter';
+  const th=bal*bal*bal;if(th>.05){g.lineWidth=.7;for(const [a,b,ph] of pairs){if(!a.leaf||!b.leaf)continue;const al=th*(.10+.08*Math.sin(tm/900+ph));g.strokeStyle=`rgba(255,226,163,${al})`;g.beginPath();g.moveTo(X(a.x+sway*a.y*a.y),Y(a.y));g.lineTo(X(b.x+sway*b.y*b.y),Y(b.y));g.stroke()}}
+  atoms.forEach(a=>{let x=X(a.x+(a.mode===2?sway*a.y*a.y:0)),y=Y(a.y);const hot=over>.15&&Math.random()<over*.8;if(hot){x+=(Math.random()-.5)*6*over;y+=(Math.random()-.5)*6*over}
+    g.fillStyle=hot?`hsla(${(Math.random()*360)|0} 90% 60% / .25)`:`rgba(242,196,107,${.10*(1-closed*.6)})`;g.beginPath();g.arc(x,y,4.5,0,6.29);g.fill();g.fillStyle=hot?`hsl(${(Math.random()*60)|0} 95% 70%)`:'#ffe2a3';g.globalAlpha=1-closed*.55;g.beginPath();g.arc(x,y,1.6,0,6.29);g.fill();g.globalAlpha=1});
+  stim.forEach(p=>{const x=X(p.x),y=Y(p.y),al=Math.max(0,Math.min(1,p.life));
+    if(p.m===2){g.fillStyle=`rgba(255,226,163,${al*.5})`;g.beginPath();g.arc(x,y,3+(1-al)*8,0,6.29);g.fill();return}
+    g.strokeStyle=`hsla(${p.h} 85% 65% / ${al*(p.m===1?.9:.6)})`;g.lineWidth=1.4;g.beginPath();g.moveTo(x,y);g.lineTo(x-p.vx*8,y+(p.m===3?-p.vy*8:7));g.stroke()});
+  g.globalCompositeOperation='source-over';
+  leaves.forEach(l=>{const grow=l.fall?1:Math.min(1,.25+l.age/6);const r=l.sz*S*grow*(W<600?1.15:1);let x=X(l.x+(l.fall?0:sway*l.y*l.y)),y=Y(l.y);
+    const fade=l.fall&&l.y<=0?Math.max(0,1-l.rest/2.2):1;g.globalAlpha=fade;if(l.glow){g.fillStyle=`rgba(255,226,163,${l.glow*.35})`;g.beginPath();g.arc(x,y,r*2.2,0,6.29);g.fill()}
+    g.save();g.translate(x,y);g.rotate(l.fall?l.rot:-1.2+Math.sin(tm/1700+l.ph)*.15);g.fillStyle=leafCol(l);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(r*.7,-r*.55,r*1.6,0);g.quadraticCurveTo(r*.7,r*.55,0,0);g.fill();
+    g.strokeStyle='rgba(255,240,200,.25)';g.lineWidth=.6;g.beginPath();g.moveTo(0,0);g.lineTo(r*1.4,0);g.stroke();g.restore()});
+  g.globalAlpha=1;
+  if(closed>.02){g.globalCompositeOperation='saturation';g.fillStyle=`rgba(128,128,128,${closed})`;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.fillStyle=`rgba(40,42,48,${closed*.35})`;g.fillRect(0,0,W,H)}
+  if(over>.3){g.fillStyle=`rgba(200,60,80,${(over-.3)*.08*(1+Math.sin(tm/90))})`;g.fillRect(0,0,W,H)}
+}
+let last=performance.now();
+function loop(tm){const dt=Math.min(.05,(tm-last)/1000)*(reduce?.5:1);last=tm;if(!still)step(dt);draw(still?last:tm);
+  const on=leaves.filter(l=>!l.fall).length,inT=tips.reduce((s,t)=>s+t.e,0);
+  sL.textContent=on;sA.textContent=atoms.length+inT;sE.textContent=leaves.length*LE+atoms.length+inT;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+setInterval(()=>{if(!still&&!reduce&&document.visibilityState==='visible')verse()},14000);
+}
+</script>
+</body>
+</html>
